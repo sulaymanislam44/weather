@@ -1,0 +1,124 @@
+/* ===== ডিজাইন টোকেন: রং, ফন্ট ও ব্যাসার্ধ এক জায়গায় ===== */
+:root {
+  --ink: #10222f;
+  --muted: #5b7080;
+  --paper: #eef4f8;
+  --surface: #ffffff;
+  --line: #d6e2ea;
+  --accent: #0e7fc0;
+  --rain: #2a5bd7;
+  --sky-a: #1e90d6;   /* হিরোর গ্রেডিয়েন্ট শুরু (JS বদলায়) */
+  --sky-b: #0f3d5e;   /* হিরোর গ্রেডিয়েন্ট শেষ */
+  --radius: 18px;
+  --font: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ডার্ক মোড: ব্যবহারকারীর ডিভাইসের সেটিং অনুযায়ী */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6f0f7; --muted: #93a9b8; --paper: #0b1620;
+    --surface: #132330; --line: #22394a; --accent: #4cb2f0; --rain: #6f97ff;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); background: var(--paper); color: var(--ink);
+  min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5;
+}
+.wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+main { flex: 1; padding-block: 24px 40px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ===== হেডার ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.header-row { display: flex; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+
+/* সার্চ বার */
+.search { position: relative; flex: 1 1 260px; display: flex; }
+.search input {
+  width: 100%; padding: 10px 44px 10px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit;
+}
+.icon-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; padding: 6px 10px; }
+
+/* সার্চের সাজেশন তালিকা */
+.suggestions {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; list-style: none; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18); max-height: 280px; overflow-y: auto;
+}
+.suggestions li { padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+.suggestions li:hover, .suggestions li:focus { background: var(--paper); }
+.suggestions small { color: var(--muted); }
+
+/* একক ও ভাষা বাটন */
+.controls { display: flex; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg-btn { border: 0; background: transparent; padding: 7px 14px; font-weight: 600; }
+.seg-btn.active { background: var(--accent); color: #fff; }
+.lang-btn { border: 1px solid var(--line); background: transparent; padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+.lang-btn:hover { background: var(--paper); }
+
+/* ===== হিরো ===== */
+.status { text-align: center; color: var(--muted); padding: 40px 0; }
+.status.error { color: #d6453d; }
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 32px; border-radius: 26px; color: #fff;
+  background: linear-gradient(135deg, var(--sky-a), var(--sky-b));
+  transition: background .6s;
+}
+.place { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; }
+.date { opacity: .85; }
+.condition { font-size: 1.3rem; margin-top: 8px; }
+.hero-temp { display: flex; align-items: center; gap: 14px; }
+.big-icon { font-size: clamp(3.5rem, 10vw, 5.5rem); line-height: 1; }
+.temp { font-size: clamp(3.5rem, 11vw, 6rem); font-weight: 600; line-height: 1; }
+
+/* ===== কার্ড ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.card h2 { font-size: .95rem; font-weight: 500; color: var(--muted); }
+.val { font-size: 2rem; font-weight: 600; margin-top: 4px; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); margin-top: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .8s; }
+.bar.rain i { background: var(--rain); }
+.compass { width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; display: grid; place-items: center; margin-top: 8px; }
+.compass span { display: block; font-size: 1.3rem; color: var(--accent); transition: transform .8s; }
+
+/* ===== প্যানেল ও গ্রাফ ===== */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 16px; }
+.panel h2 { font-size: 1.1rem; font-weight: 600; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 14px; }
+.tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chart-box { position: relative; height: 280px; margin-top: 14px; }
+
+/* ===== ৭ দিনের তালিকা ===== */
+.daily { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.day { text-align: center; padding: 14px 8px; border: 1px solid var(--line); border-radius: 14px; }
+.day b { display: block; }
+.day .di { font-size: 2rem; }
+.day .rn { color: var(--rain); font-size: .85rem; }
+.day .lo { color: var(--muted); }
+
+/* ===== ফুটার ===== */
+.site-footer { background: var(--surface); border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.footer-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-block: 18px; }
+
+/* ছোট স্ক্রিনের জন্য সমন্বয় */
+@media (max-width: 640px) {
+  .header-row { gap: 10px; }
+  .search { order: 3; flex-basis: 100%; }
+  .controls { margin-left: auto; }
+  .hero { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

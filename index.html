@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <!-- রেসপন্সিভ ভিউপোর্ট: মোবাইল ও ডেস্কটপ উভয়ে সঠিকভাবে দেখাবে -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- এসইও মেটা ট্যাগ: সার্চ ইঞ্জিনকে পেজের বিষয়বস্তু জানায় -->
+  <title>আবহাওয়া | Weather – লাইভ তাপমাত্রা, বৃষ্টি ও বাতাসের পূর্বাভাস</title>
+  <meta name="description" content="বাংলাদেশ ও বিশ্বের যেকোনো শহরের লাইভ আবহাওয়া, ২৪ ঘণ্টার গ্রাফ ও ৭ দিনের পূর্বাভাস। Live weather, hourly charts and 7-day forecast for any city.">
+  <meta name="keywords" content="আবহাওয়া, আবহাওয়ার পূর্বাভাস, ঢাকার আবহাওয়া, weather, forecast, Bangladesh weather, temperature, rain, humidity">
+  <meta name="author" content="Weather App">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f3d5e">
+
+  <!-- সোশ্যাল মিডিয়া শেয়ারিং (Open Graph ও Twitter Card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="আবহাওয়া | Weather">
+  <meta property="og:description" content="লাইভ আবহাওয়া, গ্রাফ ও ৭ দিনের পূর্বাভাস – বাংলা ও ইংরেজিতে।">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="আবহাওয়া | Weather">
+  <meta name="twitter:description" content="Live weather, charts and 7-day forecast.">
+
+  <!-- ফেভিকন: ব্রাউজার ট্যাবে প্রদর্শিত আইকন -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+
+  <!-- ফন্ট: বাংলা ও ইংরেজি উভয়ের জন্য Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== হেডার: লোগো, সার্চ বার, একক ও ভাষা বাটন ===== -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Weather">
+        <img src="favicon.svg" alt="" width="30" height="30">
+        <span data-i18n="brand">আবহাওয়া</span>
+      </a>
+
+      <!-- সার্চ ফর্ম: শহরের নাম লিখে খোঁজার জন্য -->
+      <form id="searchForm" class="search" role="search">
+        <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="শহর খুঁজুন…" aria-label="Search city">
+        <button type="submit" class="icon-btn" data-i18n-title="search" title="খুঁজুন" aria-label="Search">🔍</button>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </form>
+
+      <div class="controls">
+        <!-- তাপমাত্রার একক পরিবর্তন: °C / °F -->
+        <div class="seg" role="group" aria-label="Unit">
+          <button id="unitC" class="seg-btn active" aria-pressed="true">°C</button>
+          <button id="unitF" class="seg-btn" aria-pressed="false">°F</button>
+        </div>
+        <!-- ভাষা পরিবর্তনের বাটন -->
+        <button id="langBtn" class="lang-btn" aria-label="Change language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- লোডিং ও ত্রুটির বার্তা -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="content" hidden>
+      <!-- হিরো: বর্তমান আবহাওয়া (আকাশের রং আবহাওয়া অনুযায়ী বদলায়) -->
+      <section id="hero" class="hero">
+        <div>
+          <h1 id="place" class="place"></h1>
+          <p id="dateLine" class="date"></p>
+          <p id="condition" class="condition"></p>
+        </div>
+        <div class="hero-temp">
+          <span id="icon" class="big-icon" aria-hidden="true"></span>
+          <span id="temp" class="temp"></span>
+        </div>
+      </section>
+
+      <!-- মূল তথ্যের ভিজ্যুয়াল কার্ড -->
+      <section class="cards" aria-label="Details">
+        <article class="card">
+          <h2 data-i18n="feels">অনুভূত তাপমাত্রা</h2>
+          <p class="val" id="feelsVal"></p>
+        </article>
+        <article class="card">
+          <h2 data-i18n="humidity">আর্দ্রতা</h2>
+          <p class="val" id="humVal"></p>
+          <!-- আর্দ্রতার প্রগ্রেস বার -->
+          <div class="bar"><i id="humBar"></i></div>
+        </article>
+        <article class="card">
+          <h2 data-i18n="wind">বাতাসের গতি</h2>
+          <p class="val" id="windVal"></p>
+          <!-- বাতাসের দিক নির্দেশক তীর -->
+          <div class="compass"><span id="windArrow">↑</span></div>
+        </article>
+        <article class="card">
+          <h2 data-i18n="rain">বৃষ্টির সম্ভাবনা</h2>
+          <p class="val" id="rainVal"></p>
+          <div class="bar rain"><i id="rainBar"></i></div>
+        </article>
+      </section>
+
+      <!-- ইন্টারেক্টিভ গ্রাফ: ট্যাব বদলে তাপমাত্রা/বৃষ্টি/আর্দ্রতা/বাতাস দেখা যায় -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="hourly">আগামী ২৪ ঘণ্টা</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-metric="temp" data-i18n="tTemp">তাপমাত্রা</button>
+            <button class="tab" data-metric="rain" data-i18n="tRain">বৃষ্টি</button>
+            <button class="tab" data-metric="hum" data-i18n="tHum">আর্দ্রতা</button>
+            <button class="tab" data-metric="wind" data-i18n="tWind">বাতাস</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="chart" aria-label="Hourly chart" role="img"></canvas></div>
+      </section>
+
+      <!-- ৭ দিনের পূর্বাভাস -->
+      <section class="panel">
+        <h2 data-i18n="daily">৭ দিনের পূর্বাভাস</h2>
+        <div id="daily" class="daily"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ফুটার ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p data-i18n="source">তথ্যসূত্র: Open-Meteo (ECMWF, DWD, NOAA ইত্যাদি জাতীয় আবহাওয়া সংস্থার মডেল)</p>
+      <p>© <span id="year"></span> <span data-i18n="brand">আবহাওয়া</span></p>
+    </div>
+  </footer>
+
+  <!-- চার্ট লাইব্রেরি (ইন্টারেক্টিভ গ্রাফের জন্য) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
